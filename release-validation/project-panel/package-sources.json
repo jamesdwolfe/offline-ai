@@ -1,0 +1,14 @@
+[
+  {
+    "platform": "macos",
+    "status": "pass",
+    "source_files": 28,
+    "manifest_sha256": "950eb87afb5b3f7910a31ab9f458aba886262682d5e8bd5e75e1a854c78a0358"
+  },
+  {
+    "platform": "windows",
+    "status": "pass",
+    "source_files": 22,
+    "manifest_sha256": "83ec84c4a8fd96418149968b6ce992d88c5974452571490dc19d86f5397c2d68"
+  }
+]

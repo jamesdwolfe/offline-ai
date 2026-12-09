@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "checks": {
+    "desktop-expanded": "pass",
+    "desktop-history-scrolled": "pass",
+    "desktop-collapsed": "pass",
+    "keyboard_open_close_and_focus_return": "pass",
+    "narrow-430-collapsed": "pass",
+    "narrow-430-expanded": "pass",
+    "narrow-430-media-options-fit": "pass",
+    "narrow-320-collapsed": "pass",
+    "narrow-320-expanded": "pass",
+    "narrow-320-media-options-fit": "pass",
+    "desktop-restored": "pass",
+    "settings_sections": "pass",
+    "tab_switch_preserves_edits_and_save_works": "pass",
+    "invalid_hidden_setting_is_revealed": "pass",
+    "settings_tab_keyboard_navigation": "pass",
+    "download_start_opens_clear_progress": "pass",
+    "polling_keeps_details_and_keyboard_focus": "pass",
+    "downloads_remain_visible_across_sections": "pass",
+    "verification_multifile_completion_and_edit_preservation": "pass",
+    "cancel_and_failure_are_explicit": "pass",
+    "narrow_settings_and_reopen": "pass"
+  },
+  "console_errors": [],
+  "transfers": "Injected transfer-state fixtures; no models downloaded by this browser test."
+}

@@ -1,0 +1,276 @@
+{
+  "status": "pass",
+  "app": "/Users/bytedance/PythonProjects/offline-ai/dist/1.8.2/macos/Offline AI.app",
+  "checks": {
+    "packaged_model_checksums": "pass",
+    "no_private_database_in_bundle": "pass",
+    "native_dictation_privacy_declarations": "pass",
+    "relocated_signature_and_dependencies": "pass",
+    "packaged_command_and_thinking_defaults": "pass",
+    "packaged_long_and_unlimited_turn_settings": "pass",
+    "packaged_thinking_chat_inference": "pass",
+    "bundled_web_assets_and_model_paths": "pass",
+    "text_inference": "pass",
+    "text_file_understanding": "pass",
+    "vision_inference": "pass",
+    "conversation_persistence": "pass",
+    "packaged_non_destructive_edit_and_attachment_inference": "pass",
+    "packaged_model_library": "pass",
+    "packaged_agent_tool_call": "pass",
+    "packaged_automatic_agent_write_and_review": "pass",
+    "packaged_agent_progress_persistence": "pass",
+    "packaged_python_execution_and_persisted_evidence": "pass",
+    "packaged_command_output_assets": "pass",
+    "packaged_project_checks_and_checkpoint": "pass",
+    "packaged_dedicated_python_and_output_validation": "pass",
+    "packaged_project_reference_inference": "pass",
+    "packaged_compact_project_panel_assets": "pass",
+    "packaged_chat_file_create_edit_and_layout": "pass",
+    "packaged_discovered_data_tool": "pass",
+    "packaged_project_memory_inference": "pass",
+    "packaged_diff_and_persistent_undo": "pass",
+    "packaged_queued_followup": "pass",
+    "packaged_queued_file_write": "pass",
+    "packaged_pdf_text_and_scanned_code": "pass",
+    "no_homebrew_or_developer_runtime_libraries": "pass",
+    "bundled_metal_plugin": "pass",
+    "backend_shutdown": "pass",
+    "relocated_native_window": "pass",
+    "native_shutdown_cleans_up_backend": "pass",
+    "mounted_dmg_signature_and_manifest": "pass",
+    "dmg_install_link_and_instructions": "pass",
+    "compressed_dmg_integrity": "pass"
+  },
+  "build_manifest_sha256": "9359f0cf20cc422ca645a647d0a644968dff6cde5a64bf913e4f8b3f6d8045e8",
+  "minimum_macos": "26.0",
+  "not_exercised": [
+    "Physical microphone permissions and live speech recognition",
+    "Optional component installation from the packaged app",
+    "Real ComfyUI image/video and Whisper inference from the packaged app"
+  ],
+  "macho_images_audited": 68,
+  "thinking_evidence": {
+    "answer": "323",
+    "reasoning_characters": 81,
+    "metrics": {
+      "completion_tokens": 39,
+      "prompt_tokens": 1196,
+      "total_tokens": 1235,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "tokens_per_second": 46.003728723275465,
+      "seconds": 2.04
+    }
+  },
+  "tool_model_settings": {
+    "thinking": true,
+    "max_tokens": 4096,
+    "temperature": 0,
+    "model_wait_seconds": 240
+  },
+  "command_evidence": {
+    "id": "a54e6c4ae1d24ec38e341d05e13a3cc4",
+    "argv": [
+      "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "hello.py"
+    ],
+    "cwd": "/private/var/folders/67/6bqxmf5x3hq5cf0v9fkbt9s80000gn/T/offline-ai-relocation-rwuhhc3t/backend-data/workspaces/4c554ee3b95d42c1ab99d84e7ae259bc",
+    "state": "complete",
+    "started": 1796803473.1204128,
+    "pid": 46647,
+    "exit_code": 0,
+    "output": "Hello, World!\n",
+    "finished": 1796803473.478498,
+    "seconds": 0.358
+  },
+  "command_runtime_note": "The test uses the host Python interpreter explicitly; the Mac app does not bundle a general-purpose Python CLI.",
+  "chat_file_evidence": {
+    "created": {
+      "id": "db4c1092a8564cc3af03083ec6a11e3c",
+      "role": "assistant",
+      "content": "The file `documents/plan.txt` has been created with the content `PACKAGED-CHAT`.",
+      "reasoning": "The user wants me to create a file at documents/plan.txt with the exact content \"PACKAGED-CHAT\". I need to use write_file for this.The file has been created successfully.",
+      "created": 1796803490.046228,
+      "state": "complete",
+      "error": "",
+      "metrics": {
+        "completion_tokens": 31,
+        "prompt_tokens": 1280,
+        "total_tokens": 1311,
+        "prompt_tokens_details": {
+          "cached_tokens": 1200
+        },
+        "tokens_per_second": 46.13595959720232,
+        "seconds": 3.17
+      },
+      "request_id": "0c6f3224144e4247aa3b9c29c76db1bf",
+      "job_kind": "chat",
+      "workspace": "/private/var/folders/67/6bqxmf5x3hq5cf0v9fkbt9s80000gn/T/offline-ai-relocation-rwuhhc3t/backend-data/workspaces/df60a70c891f4eafb83e15171e5bf27e",
+      "changes": [
+        {
+          "path": "documents/plan.txt",
+          "action": "created",
+          "added": 1,
+          "removed": 0,
+          "verified": true,
+          "sha256": "2f543c4dd4a3b5cf600d71782a839fac3e544d369d6c2bce1e89ab85c8978d46",
+          "raw_sha256": "2f543c4dd4a3b5cf600d71782a839fac3e544d369d6c2bce1e89ab85c8978d46",
+          "backup_key": null,
+          "before_sha256": null
+        }
+      ],
+      "tool_count": 1,
+      "steps": [
+        {
+          "title": "write_file",
+          "detail": "{\"path\": \"documents/plan.txt\", \"content\": \"PACKAGED-CHAT\"}",
+          "time": 1796803492.347799,
+          "state": "running"
+        },
+        {
+          "title": "Write documents/plan.txt",
+          "detail": "--- documents/plan.txt (before)\n+++ documents/plan.txt (after)\n@@ -0,0 +1 @@\n+PACKAGED-CHAT",
+          "time": 1796803492.353769
+        },
+        {
+          "title": "write_file completed",
+          "detail": "{\"written\": \"documents/plan.txt\", \"backup_saved\": false}",
+          "time": 1796803492.391618,
+          "state": "complete"
+        }
+      ],
+      "stage": "write_file completed",
+      "artifact_checks": [],
+      "finish_reason": "stop"
+    },
+    "edited": {
+      "id": "0ef0e430abc34d8897b414a7d9996c3d",
+      "role": "assistant",
+      "content": "The file `documents/plan.txt` has been successfully modified. The content is now `PACKAGED-EDIT`.",
+      "reasoning": "The user wants me to:\n1. Read documents/plan.txt\n2. Use edit_file to replace PACKAGED-CHAT with PACKAGED-EDIT\n\nLet me do both steps.The file contains \"PACKAGED-CHAT\". Now I need to use edit_file to replace it with \"PACKAGED-EDIT\".The file has been successfully modified. The content is now `PACKAGED-EDIT`.",
+      "created": 1796803493.3483489,
+      "state": "complete",
+      "error": "",
+      "metrics": {
+        "completion_tokens": 44,
+        "prompt_tokens": 1457,
+        "total_tokens": 1501,
+        "prompt_tokens_details": {
+          "cached_tokens": 1361
+        },
+        "tokens_per_second": 45.219509168518385,
+        "seconds": 5.32
+      },
+      "request_id": "fdde487b5bc8424d8e15057079a660fd",
+      "job_kind": "chat",
+      "workspace": "/private/var/folders/67/6bqxmf5x3hq5cf0v9fkbt9s80000gn/T/offline-ai-relocation-rwuhhc3t/backend-data/workspaces/df60a70c891f4eafb83e15171e5bf27e",
+      "changes": [
+        {
+          "path": "documents/plan.txt",
+          "action": "modified",
+          "added": 1,
+          "removed": 1,
+          "verified": true,
+          "sha256": "2b5d3a55301532f2652c2713c68de14666213270bffb4ff43958ccc165f2cb4c",
+          "raw_sha256": "2b5d3a55301532f2652c2713c68de14666213270bffb4ff43958ccc165f2cb4c",
+          "backup_key": "fcbdf06fe44da0f12707cc692b1c518958287684385704d7cb9b4751df72ee35",
+          "before_sha256": "2f543c4dd4a3b5cf600d71782a839fac3e544d369d6c2bce1e89ab85c8978d46"
+        }
+      ],
+      "tool_count": 2,
+      "steps": [
+        {
+          "title": "read_file",
+          "detail": "{\"path\": \"documents/plan.txt\"}",
+          "time": 1796803495.434548,
+          "state": "running"
+        },
+        {
+          "title": "read_file completed",
+          "detail": "{\"path\": \"documents/plan.txt\", \"exists\": true, \"content\": \"PACKAGED-CHAT\", \"start_line\": 1, \"total_lines\": 1, \"truncated\": false, \"next_line\": null}",
+          "time": 1796803495.444627,
+          "state": "complete"
+        },
+        {
+          "title": "edit_file",
+          "detail": "{\"path\": \"documents/plan.txt\", \"old_text\": \"PACKAGED-CHAT\", \"new_text\": \"PACKAGED-EDIT\"}",
+          "time": 1796803497.5150158,
+          "state": "running"
+        },
+        {
+          "title": "Write documents/plan.txt",
+          "detail": "--- documents/plan.txt (before)\n+++ documents/plan.txt (after)\n@@ -1 +1 @@\n-PACKAGED-CHAT+PACKAGED-EDIT",
+          "time": 1796803497.5194051
+        },
+        {
+          "title": "edit_file completed",
+          "detail": "{\"written\": \"documents/plan.txt\", \"backup_saved\": true}",
+          "time": 1796803497.5496142,
+          "state": "complete"
+        }
+      ],
+      "stage": "edit_file completed",
+      "artifact_checks": [],
+      "finish_reason": "stop"
+    },
+    "current_file": "PACKAGED-EDIT"
+  },
+  "data_tool_evidence": {
+    "id": "bd1525110d564f60b70917b92811213b",
+    "role": "assistant",
+    "content": "There are 3 data rows excluding the header.",
+    "reasoning": "The user wants me to:\n1. Use discover_tools with category \"data\"\n2. Then inspect_data on documents/table.csv\n3. Count data rows excluding header\n4. Reply with the count\n\nLet me do this.Now I need to inspect the CSV file to get the count of data rows excluding the header.The CSV file has 3 data rows excluding the header.",
+    "created": 1796803498.820661,
+    "state": "complete",
+    "error": "",
+    "metrics": {
+      "completion_tokens": 26,
+      "prompt_tokens": 1907,
+      "total_tokens": 1933,
+      "prompt_tokens_details": {
+        "cached_tokens": 1689
+      },
+      "tokens_per_second": 45.97439042555735,
+      "seconds": 5.86
+    },
+    "request_id": "376a3048a0ab41e7a2407c3d4505ad95",
+    "job_kind": "chat",
+    "workspace": "/private/var/folders/67/6bqxmf5x3hq5cf0v9fkbt9s80000gn/T/offline-ai-relocation-rwuhhc3t/backend-data/workspaces/df60a70c891f4eafb83e15171e5bf27e",
+    "changes": [],
+    "tool_count": 2,
+    "steps": [
+      {
+        "title": "discover_tools",
+        "detail": "{\"category\": \"data\"}",
+        "time": 1796803501.174092,
+        "state": "running"
+      },
+      {
+        "title": "discover_tools completed",
+        "detail": "{\"loaded\": [\"inspect_data\", \"validate_artifact\"], \"note\": \"Stage and command permissions still apply.\"}",
+        "time": 1796803501.184789,
+        "state": "complete"
+      },
+      {
+        "title": "inspect_data",
+        "detail": "{\"path\": \"documents/table.csv\"}",
+        "time": 1796803503.842117,
+        "state": "running"
+      },
+      {
+        "title": "inspect_data completed",
+        "detail": "{\"path\": \"documents/table.csv\", \"sha256\": \"54f1399ca6d121b28ba97082a71585631928118f618674200e14fa9fdc62fb2d\", \"data\": {\"columns\": [\"name\", \"value\"], \"rows\": 3, \"data_rows\": 3, \"header_rows\": 1, \"total_rows\": 4, \"rows_include_header\": false, \"row_count_note\": \"data_rows and rows exclude the header; total_rows includes it.\", \"sample\": [[\"one\", \"1\"], [\"two\", \"2\"], [\"three\", \"3\"]], \"inconsistent_rows\": 0}}",
+        "time": 1796803503.8496761,
+        "state": "complete"
+      }
+    ],
+    "stage": "inspect_data completed",
+    "artifact_checks": [],
+    "finish_reason": "stop"
+  },
+  "native_window_observations": [
+    "Offline AI"
+  ],
+  "disk_image_sha256": "daa5785dccc6b906604e40349b648e3c4a1462bc3d7315f872b28f3036fcb255"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "checks": {
+    "minimal_desktop_layout": "pass",
+    "narrow_layout_and_sidebar": "pass",
+    "declined_write_never_applies": "pass",
+    "approved_write_and_reload_persistence": "pass",
+    "cancel_pending_approval": "pass",
+    "prerecorded_microphone_to_local_whisper_draft": "pass",
+    "chat_after_dictation_and_cancel": "pass"
+  },
+  "console_errors": [],
+  "microphone": "prerecorded fixture, not a physical microphone"
+}

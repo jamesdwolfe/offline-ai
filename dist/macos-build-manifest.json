@@ -1,0 +1,123 @@
+{
+  "app": "Offline AI",
+  "version": "1.8.2",
+  "architecture": "arm64",
+  "minimum_macos": "26.0",
+  "python": "3.9.6",
+  "pyinstaller": "6.17.0",
+  "signing": "ad-hoc",
+  "notarized": false,
+  "models_included": true,
+  "model_repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
+  "model_revision": "a713868aa6cd2df2225dee8f77d1b8b07414d742",
+  "models": [
+    {
+      "filename": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q4_K_M.gguf",
+      "size": 5780092768,
+      "sha256": "b4363b5710a29a03cab49bc10df92ca688f891eba1a63cae912e4d96f3fd7a65"
+    },
+    {
+      "filename": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.mmproj-Q8_0.gguf",
+      "size": 624230112,
+      "sha256": "21b2f36f6a4fd8302b68ebd4fc81cd62e12acaa0d6034a24e2dd6817cd5ce643"
+    }
+  ],
+  "runtime_inputs": [
+    {
+      "filename": "llama-server",
+      "sha256": "b10092a31685c9f7a3ba7286ee8073a7361bad19bac3010dcae5666c206a3849"
+    },
+    {
+      "filename": "libcrypto.4.dylib",
+      "sha256": "1d93e984498b4777963858a6e44af170806baa841beeee0bb596fad66cad5c25"
+    },
+    {
+      "filename": "libssl.4.dylib",
+      "sha256": "47c2caa55f38b0e47d6014725effe057cb1edd842e3fd6b3e3af9b840eced202"
+    },
+    {
+      "filename": "libggml-base.1.2.0.dylib",
+      "sha256": "a4a4337901deb046ea36972cc930c9569325089d7547d6bccf97bf0ecfd5fe89"
+    },
+    {
+      "filename": "libggml-metal.so",
+      "sha256": "64b9de5edb560638e67fe6c739bfc558cb6da77de712456119297dfd8b93fdea"
+    },
+    {
+      "filename": "libggml-cpu-apple_m1.so",
+      "sha256": "aee54d2140699229e09be601da07a774f3c7eed77a25b95e699d5ebe0ff92962"
+    },
+    {
+      "filename": "libomp.dylib",
+      "sha256": "358cc27d41211ea2d8ff19a393e646ae3b1dea051a3e2d8d91d7a6bd57f26403"
+    },
+    {
+      "filename": "libggml-cpu-apple_m2_m3.so",
+      "sha256": "d811c65b1b3f6bd8693055ad6c72fb46155f2ae96ce873a49309ba1dd196ecfd"
+    },
+    {
+      "filename": "libggml-cpu-apple_m4.so",
+      "sha256": "a313a9293b12541bb152b034e3595f39130597ec6ac162e3fa433a2aa8e3053c"
+    },
+    {
+      "filename": "libggml-blas.so",
+      "sha256": "d454eadd23b29e5d54e287a85957a2b4e4b0f675e9a3c913e55d67c44ad192a5"
+    },
+    {
+      "filename": "libggml.1.2.0.dylib",
+      "sha256": "9aed2e1826a682932f5b515a55c6050928b13234f21eda0b448ce647df41b997"
+    },
+    {
+      "filename": "libllama.1.1.1.dylib",
+      "sha256": "7ad88a99401c1db6a5fb808018eac12ea514b10d88058d1c4d716e07b23633a1"
+    },
+    {
+      "filename": "libmtmd.1.1.1.dylib",
+      "sha256": "a67da0bc5b0dd9b4896a26cce51bbde5bf2cd6841010c0888d27d6be4a8d3cb5"
+    },
+    {
+      "filename": "libllama-common.1.1.1.dylib",
+      "sha256": "23a110570d8903067db7e68412281f16a9da88069f428e29c360a7a1feea09aa"
+    },
+    {
+      "filename": "libllama-server-impl.dylib",
+      "sha256": "4430908246b5c2dad13f37bdb2a63aaf80feaeb1f726ca68533649a7ac3ed86a"
+    }
+  ],
+  "runtime_relocation": "Load commands use bundled libraries; ggml plugin directory literals use the helper working directory.",
+  "source_sha256": {
+    "app.py": "b5f4f56abe0d3f8fe9decfd767c97b831ff70401620ef42bd91da47c9eb6bb1c",
+    "app_paths.py": "11dfa0e703e00169a984a1f2e8206637f824301b015cacc8e41a3b26c9229b8e",
+    "download_model.py": "4e88e77e846ff92d45380ab4281622972cb27173944d41eafe09204b3c7a8afa",
+    "platform_support.py": "3cb568da267b129c404b99f44497844b5e5e8310c066940f2b219b4af26820e9",
+    "local_jobs.py": "9dbc3addde3a29f0fdcdf954c50c027e5cc675c307bb259b7635c9aefee419f4",
+    "model_library.py": "2b34788a791131537dfa9d0336acf1cf4412c43e2de5148fde96773caaa574d6",
+    "local_agent.py": "19f87a1ea33e63bcfa5815d74ea700acfbd0920893c7a5f43026c70e794b2ea2",
+    "local_media.py": "e6a6b03674cb252273bb8979ef3922e52c43a09d0fddef370fc53aee5a67f796",
+    "local_engines.py": "83402a5a123a1e13640f4ee21771d549c842ebf4a0e6ddb738f7f7af07cb9e3b",
+    "local_projects.py": "5b90c76fe10bb03f486ff1a09a8258a7f8eacc68a84fde25edcec7bbce1075e3",
+    "local_documents.py": "86d6a64621d41802a69a999c87a189882bd0a875cce503a5aac284a91dab96a4",
+    "local_formats.py": "49cbc54a48269eb4b8ed8c11635d743e829970fd99cc98e910febc1418586a48",
+    "local_toolkit.py": "fbc81b9c7f434b0097c12aad7a2e5b7fe84346b9d5346e7a05ffba3ffdc9a8d8",
+    "local_context.py": "900a3096f3a707a30b55986d398b01fafc8a15f1bdd27ff3ec672c4b1d630987",
+    "local_changes.py": "579c00bd5c2f981830c6a6d6cd80803f2abf0f935628aa224680519a8fdcf77b",
+    "requirements.txt": "6f8c3a58094f0cd88f570f18fd9cd7f7b23c1145fa4fc1e6cc1e3bae3d51e4ad",
+    "native/OfflineAI.swift": "d65052a3368a00405d400072289243b6cd759c8cb143ff72756555defdd4ffca",
+    "native/Info.plist": "e3ff6955a51777b42836baf36253205f977dcad82e855a344689c3d1a57e8289",
+    "native/CreateIcon.swift": "62b741c7e08103280c7672a3bb42887c56309908ed633fd68cb57d3cf7ba76d0",
+    "native/package_macos.py": "6ba101b3031ed6e57bc61817c90219baed89d90e8384719b2bd1f287476ff859",
+    "native/macos_bundle.py": "e0a2737d55339a11db6329474ed04fbdb132105c8ccafa76d5663c292d986dc4",
+    "native/Bundle-README.md": "3a517b61662b31da87071e068ae2537eefe2734c3cd081de510d98cba38cd360",
+    "build_macos.sh": "477047dd31a9f2b246d2c6b33d3c708bf41ea1bee4760914e7459ace4759aea5",
+    "native/build-requirements.txt": "544ca7c5d7a213dd387f455cb2198750dbafda3da146150977d686ddd956a282",
+    "native/backend.spec": "2997f723c2bdae4f656b5cdd8aa026da812cfebb6766962c070b22c0f926821e",
+    "native/entitlements.plist": "d70ae7a3f925e53536fe56d205e4bab9bc1df03495738bf8dfdb6cb6dbb53c7d",
+    "native/licenses/Feature-References.md": "e64d15a56207dbb5e3699d58e325f509225c0f56fb8ea275135753d27df4a04d",
+    "web/app.js": "64efa9eff1b375de9660e0534f7761cc00914865644c68811bc0e62316d88d65",
+    "web/features.js": "310206ebf30e3e5db7d808033591169db895bac88a320c7d4c91ad9df0937b5c",
+    "web/projects.js": "bdb68c6aed00685cedace81ec67c61dea4f083f4cd1bb9e84c9f0fbff1db4285",
+    "web/index.html": "dab8cf7f48ae1f5a43c24e6363252b7a72d6dec6475b83cc57b46a65aa25169b",
+    "web/style.css": "0ff84dc20c58393c2265ab1929fb269c5b830e09f4c062c0bc71cb84361e5866"
+  },
+  "macho_images_audited": 68
+}

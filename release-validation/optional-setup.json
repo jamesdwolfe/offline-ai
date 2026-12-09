@@ -1,0 +1,22 @@
+{
+  "status": "prepared",
+  "checks": {
+    "setup_comfy": {
+      "status": "pass",
+      "job": "9dd89358118a482dbe0b43fe94243037"
+    },
+    "setup_voice": {
+      "status": "pass",
+      "job": "e57cd6fa24ce49efb8e4b206c9070737"
+    },
+    "setup_image": {
+      "status": "pass",
+      "job": "6f703ec9331549998821bd4e0389ceb1"
+    },
+    "setup_video": {
+      "status": "pass",
+      "job": "3dcf80a47e1d49a880c7058b9a306fc3"
+    }
+  },
+  "data_directory": "/Users/bytedance/Library/Caches/Offline AI Validation"
+}

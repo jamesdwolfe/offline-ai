@@ -1,0 +1,110 @@
+{
+  "status": "pass",
+  "checks": {
+    "comfy_startup": {
+      "status": "pass"
+    },
+    "image_inference": {
+      "status": "pass",
+      "path": "/Users/bytedance/Library/Caches/Offline AI Validation/media/1e59768edc474b83a2da1c759b322eb9.png",
+      "size": 258732,
+      "sha256": "c2f674ccb23e9435cb84ba36b59d91d5e84c4363e6ef6e02e628b66daea513f4",
+      "seconds": 9.74,
+      "settings": {
+        "width": 512,
+        "height": 512,
+        "steps": 20,
+        "seed": 42
+      }
+    },
+    "video_inference": {
+      "status": "pass",
+      "path": "/Users/bytedance/Library/Caches/Offline AI Validation/media/6d277280dace4c5b882538dbf1ca0045.mp4",
+      "size": 57996,
+      "sha256": "a8c25d5ec22acfdb3f49ba0ff08ae3105f9ce87ea2175540babaddbaecd8c808",
+      "seconds": 109.02,
+      "settings": {
+        "width": 512,
+        "height": 320,
+        "steps": 20,
+        "seed": 42,
+        "frames": 33,
+        "fps": 16
+      },
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640015",
+          "width": 512,
+          "height": 320,
+          "coded_width": 512,
+          "coded_height": 320,
+          "has_b_frames": 2,
+          "pix_fmt": "yuv420p",
+          "level": 21,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "iec61966-2-1",
+          "color_primaries": "bt709",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "16/1",
+          "avg_frame_rate": "16/1",
+          "time_base": "1/16384",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 33792,
+          "duration": "2.062500",
+          "bit_rate": "214683",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "33",
+          "extradata_size": 49,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler"
+          }
+        }
+      ]
+    },
+    "whisper_recorded_audio": {
+      "status": "pass",
+      "transcript": "The local speech test is ready"
+    }
+  },
+  "data_directory": "/Users/bytedance/Library/Caches/Offline AI Validation",
+  "not_exercised": [
+    "Physical microphone capture and user permission dialogs",
+    "Windows runtime execution",
+    "Long/high-resolution media quality and performance"
+  ]
+}

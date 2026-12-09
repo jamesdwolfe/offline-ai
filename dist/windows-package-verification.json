@@ -1,0 +1,11 @@
+{
+  "status": "static-pass-runtime-unverified",
+  "checks": {
+    "all_bundled_file_hashes": "pass",
+    "no_private_chat_database": "pass",
+    "native_x64_executable": "pass"
+  },
+  "platform": "darwin",
+  "build_manifest_sha256": "2e80e8b7e165c18c4f4ee984c07e806f159d584ea93e0f8bf943fbddc7ec9fd1",
+  "runtime_reason": "No native Windows execution was performed."
+}

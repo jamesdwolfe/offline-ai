@@ -1,0 +1,44 @@
+{
+  "pdfium": {
+    "filename": "pypdfium2-5.15.2-py3-none-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/fe/7f/8aa446529fa14523e5c18f89e823afc95526689f76a75efe68a82a10d850/pypdfium2-5.15.2-py3-none-win_amd64.whl",
+    "sha256": "74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd"
+  },
+  "xlrd": {
+    "filename": "xlrd-2.0.2-py2.py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/1a/62/c8d562e7766786ba6587d09c5a8ba9f718ed3fa8af7f4553e8f91c36f302/xlrd-2.0.2-py2.py3-none-any.whl",
+    "sha256": "ea762c3d29f4cca48d82df517b6d89fbce4db3107f9d78713e48cd321d5c9aa9"
+  },
+  "python": {
+    "filename": "python-3.14.11-embed-amd64.zip",
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+    "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
+  },
+  "webview2": {
+    "filename": "webview2.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.2903.40/microsoft.web.webview2.1.0.2903.40.nupkg",
+    "sha256": "ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74"
+  },
+  "llama": {
+    "filename": "llama-b12977-bin-win-vulkan-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-vulkan-x64.zip",
+    "github_asset": "repos/ggml-org/llama.cpp/releases/assets/831072477",
+    "sha256": "7eb25d19b6279242eadcd6bca45a1ffb2660b7de7fe074014ae6e2dc739c511f"
+  },
+  "whisper": {
+    "filename": "whisper-bin-x64.zip",
+    "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+    "github_asset": "repos/ggml-org/whisper.cpp/releases/assets/772393177",
+    "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b"
+  },
+  "cpp_runtime": {
+    "filename": "vc_redist.x64.exe",
+    "url": "https://aka.ms/vc14/vc_redist.x64.exe",
+    "sha256": "9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9"
+  },
+  "webview_runtime": {
+    "filename": "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+    "url": "https://go.microsoft.com/fwlink/?LinkId=2124701",
+    "sha256": "e5b687c6ac28691e4d367f2f697e702f387cac7d41c3eacb28a81af1661ad81b"
+  }
+}

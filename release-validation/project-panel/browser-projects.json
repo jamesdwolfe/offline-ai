@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "checks": {
+    "project_tree_creates_actual_file": "pass",
+    "file_preview_and_at_file_suggestions": "pass",
+    "queued_followup_runs_after_active_chat_and_persists": "pass",
+    "sent_file_reference_is_saved_in_history": "pass",
+    "chat_search_matches_message_content_and_handles_empty_results": "pass",
+    "queue_pause_edit_and_remove_are_persistent": "pass",
+    "run_checks_executes_python_and_displays_actual_result": "pass",
+    "checkpoint_visible_after_real_checks": "pass",
+    "project_configuration_survives_reload": "pass",
+    "edited_message_refreshes_references_in_new_branch": "pass",
+    "new_chat_has_separate_empty_project": "pass",
+    "chat_creates_real_file_without_project_metadata_in_chat": "pass",
+    "chat_edits_persist_and_remain_available_in_project": "pass",
+    "folder_button_targets_only_the_visible_project_and_handles_errors": "pass",
+    "project_panel_has_one_compact_browser_and_collapsed_settings": "pass",
+    "queued_chat_creates_actual_project_file": "pass",
+    "text_only_save_claim_is_rejected_visibly_without_a_fake_file": "pass",
+    "scanned_pdf_upload_uses_local_renderer_and_page_metadata": "pass",
+    "project_tabs_fit_430": "pass",
+    "project_tabs_fit_320": "pass"
+  },
+  "console_errors": [],
+  "scope": "Isolated browser fixtures; check commands execute real Python. Model responses are explicit fixtures."
+}

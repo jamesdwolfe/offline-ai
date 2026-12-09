@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Offline AI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/features.js" defer></script>
+  <script src="/projects.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 3h4l.5 2.5 1.5.9 2.5-.7 2 3.5-2 1.8v2l2 1.8-2 3.5-2.5-.7-1.5.9L14 21h-4l-.5-2.5-1.5-.9-2.5.7-2-3.5 2-1.8v-2l-2-1.8 2-3.5 2.5.7 1.5-.9Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><path d="m8 13 7-7a3 3 0 1 1 4 4L9 20a5 5 0 0 1-7-7L13 2M6 15l9-9"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 6"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l5-1L21 7l-5-5L4 14v6Z"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="sidebar-rail" class="sidebar-rail" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Conversation history">
+    <button class="new-chat" id="new-chat" title="New chat (Cmd/Ctrl+Shift+O)"><svg><use href="#i-plus"/></svg>New chat</button>
+    <div class="history-heading">Chats</div>
+    <label class="sr-only" for="chat-search">Search conversations</label>
+    <input id="chat-search" class="chat-search" type="search" placeholder="Search chats" maxlength="200">
+    <nav id="chat-list" class="chat-list" aria-label="Saved conversations"></nav>
+  </aside>
+  <button id="rail-new-chat" class="icon-button" type="button" aria-label="New chat" title="New chat (Cmd/Ctrl+Shift+O)"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+  <button id="settings-button" class="sidebar-settings" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="settings-dialog"><svg aria-hidden="true"><use href="#i-settings"/></svg><span class="sidebar-settings-label">Settings</span></button>
+  <button id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Close sidebar" hidden></button>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button" id="toggle-sidebar" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true"><svg><use href="#i-panel"/></svg></button>
+        <button class="model-picker" id="model-picker" title="Change model" aria-haspopup="dialog" aria-controls="settings-dialog"><span id="model-name">DeepSeek 9B</span><svg><use href="#i-down"/></svg></button>
+        <span id="status-label" class="sr-only" role="status">Connecting</span>
+      </div>
+      <div class="topbar-right">
+        <button id="open-project" class="icon-button" aria-label="Project" title="Project" aria-haspopup="dialog"><svg><use href="#i-file"/></svg></button>
+        <button id="export-chat" class="icon-button" aria-label="Export conversation" title="Export conversation" hidden><svg><use href="#i-export"/></svg></button>
+      </div>
+    </header>
+
+    <div id="setup-banner" class="setup-banner" hidden><span id="setup-message"></span><button id="setup-open">Model settings</button></div>
+    <div id="job-status" class="job-status" role="status" hidden></div>
+
+    <section id="scroll-area" class="scroll-area">
+      <div id="messages" class="messages" aria-label="Conversation" aria-live="off"></div>
+    </section>
+
+    <div class="composer-region">
+      <button id="jump-latest" class="jump-latest icon-button" type="button" aria-label="Jump to latest message" title="Jump to latest" hidden><svg><use href="#i-down"/></svg></button>
+      <div class="mode-row">
+        <label class="sr-only" for="mode">Mode</label>
+        <select id="mode" aria-label="Mode"><option value="chat">Chat</option><option value="agent">Agent</option><option value="image">Image</option><option value="video">Video</option></select>
+        <details id="media-options" class="media-options" hidden><summary>Options</summary>
+          <div class="media-options-body">
+            <label>Width<select id="media-width"><option>512</option><option>768</option><option>1024</option></select></label>
+            <label>Height<select id="media-height"><option>512</option><option>320</option><option>768</option><option>1024</option></select></label>
+            <label>Steps<input id="media-steps" type="number" min="1" max="60" value="20"></label>
+            <label>Seed<input id="media-seed" type="number" min="0" max="9007199254740991" placeholder="Random"></label>
+            <label id="video-frames-label" hidden>Frames<select id="video-frames"><option>17</option><option selected>33</option><option>49</option><option>65</option><option>81</option></select></label>
+            <label>Negative prompt<input id="media-negative" type="text" maxlength="8000"></label>
+          </div>
+        </details>
+      </div>
+      <div class="composer" id="composer">
+        <div id="attachments" class="attachments" hidden></div>
+        <div id="file-suggestions" class="file-suggestions" aria-label="Project file suggestions" hidden></div>
+        <div class="composer-input">
+          <button class="icon-button attach-button" id="attach" aria-label="Attach images or text files" title="Attach files"><svg><use href="#i-plus"/></svg></button>
+          <label class="sr-only" for="prompt">Message</label>
+          <textarea id="prompt" rows="1" placeholder="Message..." maxlength="100000"></textarea>
+          <button id="microphone" class="icon-button" aria-label="Start dictation" title="Dictate on this device"><svg><use href="#i-mic"/></svg></button>
+          <button id="stop" class="send-button stop-button" type="button" aria-label="Stop response" title="Stop response" hidden><span class="stop-square"></span></button>
+          <button id="send" class="send-button" aria-label="Send message" disabled><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <span id="composer-hint" class="sr-only" role="status"></span>
+      </div>
+    </div>
+  </main>
+  <input type="file" id="file-input" multiple hidden>
+  <div id="drop-overlay" class="drop-overlay" hidden><svg><use href="#i-clip"/></svg><p>Drop files</p></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="project-dialog" class="settings-dialog project-dialog" aria-labelledby="project-title">
+    <div class="dialog-header"><h2 id="project-title">Project</h2><button id="close-project" type="button" class="icon-button" aria-label="Close project"><svg><use href="#i-close"/></svg></button></div>
+    <div class="settings-tabs" role="tablist" aria-label="Project sections">
+      <button type="button" role="tab" data-project-tab="files" aria-selected="true">Files</button>
+      <button type="button" role="tab" data-project-tab="checks" aria-selected="false" tabindex="-1">Checks</button>
+      <button type="button" role="tab" data-project-tab="queue" aria-selected="false" tabindex="-1">Queue</button>
+      <button type="button" role="tab" data-project-tab="checkpoints" aria-selected="false" tabindex="-1">Checkpoints</button>
+    </div>
+    <div class="dialog-body">
+      <section data-project-panel="files">
+        <div class="project-toolbar">
+          <div class="project-navigation"><button id="project-up" type="button" class="icon-button" aria-label="Parent folder" title="Parent folder"><svg><use href="#i-back"/></svg></button><span id="project-path">Files</span></div>
+          <div class="project-toolbar-actions"><button id="project-reveal" type="button" class="secondary-button">Open folder</button><button id="project-refresh" type="button" class="icon-button" aria-label="Refresh files" title="Refresh files"><svg><use href="#i-retry"/></svg></button></div>
+        </div>
+        <div id="project-files" class="project-files" aria-label="Project files"></div>
+        <details class="paths-section"><summary>Changes</summary>
+          <p class="setting-note">Undo recorded text edits only. Commands and folders are not rolled back.</p>
+          <div id="project-changes"></div>
+        </details>
+        <details class="paths-section"><summary>Add files</summary>
+          <label>Relative path<input id="project-new-path" placeholder="src/main.py" maxlength="1024"></label>
+          <label>Text<textarea id="project-new-content" rows="3"></textarea></label>
+          <div class="button-row"><button id="project-create-file" class="secondary-button" type="button" data-requires-idle>Create file</button><button id="project-create-folder" class="text-button" type="button" data-requires-idle>Create folder</button><button id="project-import" class="text-button" type="button" data-requires-idle>Import text</button></div>
+          <input id="project-import-input" type="file" hidden>
+        </details>
+        <details class="paths-section"><summary>Settings</summary>
+          <label>Folder<input id="project-workspace" placeholder="Private folder for this chat"></label>
+          <div class="button-row"><button id="project-choose-folder" class="text-button" type="button" data-requires-idle>Choose folder</button><button id="project-copy-folder" class="text-button" type="button">Copy path</button></div>
+          <label>Instructions<textarea id="project-instructions" rows="3" maxlength="8000"></textarea></label>
+          <button id="project-save" class="secondary-button" type="button" data-requires-idle>Save</button>
+          <details class="project-memory"><summary>Memory</summary>
+            <p class="setting-note">Saved facts shared by chats using this folder. Edited by you, never silently learned.</p>
+            <label class="sr-only" for="project-memory">Project memory</label>
+            <textarea id="project-memory" rows="3" maxlength="4000"></textarea>
+            <button id="project-save-memory" class="secondary-button" type="button" data-requires-idle>Save memory</button>
+          </details>
+        </details>
+      </section>
+      <section data-project-panel="checks" hidden>
+        <p class="setting-note">Actual commands, not file read-back. Requires Allow commands.</p>
+        <label>Checks (JSON)<textarea id="project-check-config" rows="7" spellcheck="false" placeholder='[{"name":"Tests","argv":["python3","-m","unittest","discover"]}]'></textarea></label>
+        <details class="paths-section"><summary>Expected outputs</summary>
+          <label>File requirements (JSON)<textarea id="project-artifacts" rows="4" spellcheck="false" placeholder='[{"path":"outputs/data.csv","kind":"csv","columns":["name","value"]}]'></textarea></label>
+          <p class="setting-note">Formats: text, python, json, csv. Optional: contains, keys, columns. Changed Python, JSON and CSV files are also format-checked automatically.</p>
+        </details>
+        <label class="check-row"><input id="project-auto-checks" type="checkbox" checked>Run before Review</label>
+        <div class="button-row"><button id="project-detect-checks" class="text-button" type="button">Detect</button><button id="project-save-checks" class="secondary-button" type="button" data-requires-idle>Save</button><button id="project-run-checks" class="secondary-button" type="button" data-requires-idle>Run checks</button></div>
+        <div id="project-output-results" aria-label="Last output checks"></div>
+      </section>
+      <section data-project-panel="queue" hidden>
+        <p class="setting-note">Runs in order. Stop, failure, or restart pauses remaining messages.</p>
+        <div id="project-queue"></div>
+      </section>
+      <section data-project-panel="checkpoints" hidden>
+        <p class="setting-note">Saved evidence, not file rollback. Continue inspects current files; commands are never replayed automatically. Uncertain commands are disabled in that continuation.</p>
+        <div id="project-checkpoints"></div>
+      </section>
+      <p id="project-feedback" class="setting-note" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog id="file-preview" class="settings-dialog" aria-labelledby="file-preview-title">
+    <div class="dialog-header"><h2 id="file-preview-title">File</h2><button id="close-file-preview" class="icon-button" type="button" aria-label="Close file preview"><svg><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body"><pre id="file-preview-content" class="file-preview-content"></pre><p id="file-preview-info" class="setting-note"></p>
+      <label>Line range<input id="file-reference-range" placeholder="1-100" pattern="[0-9]+(-[0-9]+)?"></label>
+      <div class="button-row"><button id="insert-file-reference" type="button" class="secondary-button">Reference in message</button>
+        <button id="run-project-python" type="button" class="secondary-button" data-requires-idle hidden>Run Python</button></div></div>
+  </dialog>
+
+  <dialog id="message-editor" class="message-editor" aria-labelledby="message-editor-title">
+    <form id="message-edit-form">
+      <div class="dialog-header"><h2 id="message-editor-title">Edit message</h2><button id="close-message-editor" type="button" class="icon-button" aria-label="Close editor"><svg><use href="#i-close"/></svg></button></div>
+      <div class="dialog-body">
+        <label class="sr-only" for="message-edit-text">Message text</label>
+        <textarea id="message-edit-text" rows="8" maxlength="100000"></textarea>
+        <p class="setting-note">Sends in a new chat. Original kept.</p>
+        <p id="message-edit-error" class="setting-note" role="alert"></p>
+      </div>
+      <div class="dialog-actions"><button id="save-message-edit" class="primary-button" type="submit">Send</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" novalidate>
+      <div class="dialog-header"><h2 id="settings-title">Settings</h2><button type="button" id="close-settings" class="icon-button" aria-label="Close settings"><svg><use href="#i-close"/></svg></button></div>
+      <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+        <button id="tab-models" type="button" role="tab" data-settings-tab="models" aria-controls="panel-models" aria-selected="true">Models</button>
+        <button id="tab-chat" type="button" role="tab" data-settings-tab="chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1">Chat</button>
+        <button id="tab-agent" type="button" role="tab" data-settings-tab="agent" aria-controls="panel-agent" aria-selected="false" tabindex="-1">Agent</button>
+        <button id="tab-media" type="button" role="tab" data-settings-tab="media" aria-controls="media-settings" aria-selected="false" tabindex="-1">Media</button>
+        <button id="tab-voice" type="button" role="tab" data-settings-tab="voice" aria-controls="panel-voice" aria-selected="false" tabindex="-1">Voice</button>
+        <button id="tab-downloads" type="button" role="tab" data-settings-tab="downloads" aria-controls="jobs-section" aria-selected="false" tabindex="-1">Downloads<span id="download-count" class="count-badge" hidden></span></button>
+        <button id="tab-system" type="button" role="tab" data-settings-tab="system" aria-controls="panel-system" aria-selected="false" tabindex="-1">System</button>
+      </div>
+      <button id="downloads-overview" class="downloads-overview" type="button" aria-label="Show downloads" hidden><span id="download-overview-label"></span><strong id="download-overview-value"></strong><progress id="download-overview-progress" max="1" aria-label="Active download"></progress></button>
+      <div class="dialog-body">
+        <section id="panel-models" class="settings-panel" data-settings-panel="models" role="tabpanel" aria-labelledby="tab-models">
+          <div class="runtime-card"><div><strong id="runtime-model-name">DeepSeek 9B</strong><span id="runtime-detail"></span></div><button id="load-model" type="button" class="secondary-button">Load</button></div>
+          <section class="model-library" aria-label="Local models"><div class="section-heading"><h3>Library</h3><button id="refresh-models" type="button" class="text-button">Refresh</button></div><div id="local-models"></div></section>
+          <details class="paths-section"><summary>Download a model</summary>
+            <label>Recommended<select id="recommended-models"></select></label>
+            <label>Repository<input id="model-repository" type="text" placeholder="owner/repository" spellcheck="false"></label>
+            <button id="browse-models" class="secondary-button" type="button">Browse</button>
+            <p id="repository-note" class="setting-note"></p>
+            <div id="repository-files" hidden>
+              <label>Model<select id="download-model" aria-label="Download model"></select></label>
+              <label>Vision<select id="download-projector" aria-label="Vision projector"></select></label>
+              <button id="download-selected" class="primary-button" type="button">Download</button>
+            </div>
+          </details>
+          <details class="paths-section"><summary>Import a model</summary>
+            <label>GGUF file<input id="import-model-path" type="text" placeholder="File path" spellcheck="false"></label>
+            <button id="import-model" class="secondary-button" type="button">Import</button>
+          </details>
+        </section>
+        <section id="panel-chat" class="settings-panel" data-settings-panel="chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+          <div class="settings-grid">
+            <label>Temperature<input name="temperature" type="number" min="0" max="2" step="0.1" required></label>
+            <label>Response tokens<input name="max_tokens" type="number" min="64" max="16384" step="1" required></label>
+            <label>Context<select name="context_size"><option value="8192">8,192</option><option value="16384">16,384</option><option value="32768">32,768</option><option value="65536">65,536</option><option value="131072">131,072</option></select></label>
+            <label class="checkbox-label"><span><input name="thinking" type="checkbox"> Reasoning</span></label>
+          </div>
+          <label>System prompt<textarea name="system_prompt" rows="4" maxlength="16000" placeholder="Optional"></textarea></label>
+        </section>
+        <section id="panel-agent" class="settings-panel" data-settings-panel="agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
+          <label>Workspace<input name="agent_workspace" type="text" placeholder="Separate folder per chat"></label>
+          <button id="choose-workspace" type="button" class="secondary-button">Choose folder</button>
+          <p class="setting-note">Automatic edits. Backups kept.</p>
+          <label>Turn budget<input name="agent_steps" type="number" min="0" step="1" required><small>0 = unlimited. Stop and safety checks still apply.</small></label>
+          <label class="checkbox-label"><span><input name="agent_commands" type="checkbox"> Allow commands</span><small>Automatic, not sandboxed. Full file and network access.</small></label>
+          <details class="paths-section"><summary>Tools</summary>
+            <label>Python executable<input name="agent_python" placeholder="Auto-detect local Python"></label>
+            <p class="setting-note">Python and commands run in Agent. Project search, symbols, diffs, data tools and workflow recipes load as needed. No extra chat panels.</p>
+          </details>
+        </section>
+        <section id="media-settings" class="settings-panel" data-settings-panel="media" role="tabpanel" aria-labelledby="tab-media" hidden>
+          <h3>ComfyUI</h3>
+          <div class="button-row"><button id="install-media" type="button" class="secondary-button">Install</button><button id="start-media" type="button" class="secondary-button">Start</button><button id="stop-media" type="button" class="secondary-button">Stop</button><button id="refresh-media" type="button" class="secondary-button">Refresh</button></div>
+          <p id="media-feedback" class="setting-note" role="status"></p>
+          <div class="section-heading"><h3>Images</h3><button id="install-image-model" type="button" class="secondary-button">Get SDXL (~7 GB)</button></div>
+          <label>Model<select name="image_checkpoint" aria-label="Image model"><option value="">None</option></select></label>
+          <div class="section-heading"><h3>Video</h3><button id="install-video-model" type="button" class="secondary-button">Get Wan (~14.5 GB)</button></div>
+          <label>Model<select name="video_model" aria-label="Video model"><option value="">None</option></select></label>
+          <details class="paths-section"><summary>Components</summary>
+            <label>Text encoder<select name="video_clip"><option value="">None</option></select></label>
+            <label>VAE<select name="video_vae"><option value="">None</option></select></label>
+          </details>
+          <details class="paths-section"><summary>Connection</summary>
+            <label>URL<input name="comfy_url" type="url" required></label>
+            <label>ComfyUI folder<input name="comfy_directory" type="text" spellcheck="false"></label>
+            <label>Python<input name="comfy_python" type="text" spellcheck="false"></label>
+          </details>
+          <details class="paths-section"><summary>Custom workflows</summary>
+            <p class="setting-note">ComfyUI API JSON. Trusted nodes only.</p>
+            <label>Image<textarea name="image_workflow" rows="4" spellcheck="false"></textarea></label>
+            <label>Video<textarea name="video_workflow" rows="4" spellcheck="false"></textarea></label>
+          </details>
+        </section>
+        <section id="panel-voice" class="settings-panel" data-settings-panel="voice" role="tabpanel" aria-labelledby="tab-voice" hidden>
+          <p class="setting-note">Mac: on-device speech. Windows and web: Whisper.</p>
+          <button id="install-voice" type="button" class="secondary-button">Get Whisper (~150 MB)</button>
+          <details class="paths-section"><summary>Local files</summary>
+            <label>whisper-cli<input name="whisper_path" type="text" placeholder="Auto-detect"></label>
+            <label>Model<input name="whisper_model_path" type="text" placeholder="ggml-base.en.bin"></label>
+          </details>
+          <section id="voice-history" hidden><h3>Recent transcripts</h3><div id="voice-jobs"></div></section>
+        </section>
+        <section id="jobs-section" class="settings-panel" data-settings-panel="downloads" role="tabpanel" aria-labelledby="tab-downloads" hidden>
+          <p id="downloads-empty" class="empty-settings">No downloads</p><div id="job-list"></div>
+        </section>
+        <section id="panel-system" class="settings-panel" data-settings-panel="system" role="tabpanel" aria-labelledby="tab-system" hidden>
+          <details class="paths-section"><summary>Runtime files</summary>
+            <label>Model GGUF<input name="model_path" type="text" spellcheck="false" required></label>
+            <label>Vision projector<input name="projector_path" type="text" spellcheck="false" placeholder="Optional"></label>
+            <label>llama-server<input name="runtime_path" type="text" spellcheck="false" placeholder="Auto-detect"></label>
+            <p class="setting-note" id="setup-instructions">Source setup is in the README.</p>
+          </details>
+          <h3>Storage</h3><p class="setting-note">Local, unencrypted.</p><p id="data-location" class="data-location"></p>
+          <details class="log-details"><summary id="show-logs">Diagnostics</summary><pre id="runtime-log">Open to load logs.</pre></details>
+        </section>
+      </div>
+      <div class="dialog-footer"><span id="settings-feedback" role="status"></span><button type="submit" class="primary-button">Save</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

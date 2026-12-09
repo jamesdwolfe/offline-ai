@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "checks": {
+    "minimal_desktop_layout": "pass",
+    "narrow_layout_and_sidebar": "pass",
+    "agent_has_no_suboptions_or_approval_panel": "pass",
+    "automatic_plan_work_review_write": "pass",
+    "automatic_write_reload_persistence": "pass",
+    "automatic_overwrite_preserves_backup": "pass",
+    "cancel_automatic_agent": "pass",
+    "prerecorded_microphone_to_local_whisper_draft": "pass",
+    "chat_after_dictation_and_cancel": "pass"
+  },
+  "console_errors": [],
+  "microphone": "prerecorded fixture, not a physical microphone"
+}

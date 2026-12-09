@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "checks": {
+    "desktop-expanded": "pass",
+    "desktop-history-scrolled": "pass",
+    "desktop-collapsed": "pass",
+    "keyboard_open_close_and_focus_return": "pass",
+    "narrow-430-collapsed": "pass",
+    "narrow-430-expanded": "pass",
+    "narrow-430-media-options-fit": "pass",
+    "narrow-320-collapsed": "pass",
+    "narrow-320-expanded": "pass",
+    "narrow-320-media-options-fit": "pass",
+    "desktop-restored": "pass"
+  },
+  "console_errors": []
+}

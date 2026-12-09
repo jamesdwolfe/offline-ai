@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>OfflineAI</string>
+    <key>CFBundleIdentifier</key><string>local.offline-ai.desktop</string>
+    <key>CFBundleName</key><string>Offline AI</string>
+    <key>CFBundleDisplayName</key><string>Offline AI</string>
+    <key>CFBundleIconFile</key><string>OfflineAI</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>12.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSMicrophoneUsageDescription</key><string>Dictate a draft using on-device speech recognition. Audio is not sent to a cloud service.</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>Convert microphone speech into text on this Mac, without automatically sending the message.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict><key>NSAllowsLocalNetworking</key><true/></dict>
+</dict>
+</plist>

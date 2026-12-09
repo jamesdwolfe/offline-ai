@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "checks": {
+    "compact_actions_on_both_roles": "pass",
+    "copy_message": "pass",
+    "quote_preserves_draft": "pass",
+    "invalid_edit_does_not_branch": "pass",
+    "edit_forks_and_keeps_original_and_attachment": "pass",
+    "save_message_markdown": "pass",
+    "branching_restores_original_draft": "pass",
+    "retry_older_answer_keeps_original_history": "pass",
+    "branch_from_answer_without_generation": "pass",
+    "draft_during_stream_enter_and_escape_stop": "pass",
+    "reading_history_does_not_auto_scroll": "pass",
+    "jump_to_latest": "pass",
+    "continue_stopped_answer": "pass",
+    "reply_waits_for_saved_history_before_unlock": "pass",
+    "command_output_visible_without_expanding_activity": "pass",
+    "command_cards_preserve_details_across_polling": "pass",
+    "agent_stages_tasks_and_verified_changes": "pass",
+    "agent_polling_preserves_panel_details_and_draft": "pass",
+    "copy_agent_workspace_path": "pass",
+    "command_evidence_survives_reload": "pass",
+    "agent_progress_survives_reload": "pass",
+    "explicit_agent_continue_and_cancel": "pass",
+    "narrow_430_menus_and_layout": "pass",
+    "narrow_320_menus_and_layout": "pass"
+  },
+  "console_errors": [],
+  "fixtures": "Local test server with explicit chat/agent responses; no model inference or real agent writes in this browser suite.",
+  "before_stop": {
+    "busy": true,
+    "active": "prompt",
+    "menus": 0
+  },
+  "scroll_after_stop": {
+    "top": 0,
+    "height": 2117,
+    "viewport": 617
+  }
+}

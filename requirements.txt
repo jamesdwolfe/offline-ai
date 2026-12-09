@@ -1,0 +1,3 @@
+# Local PDF extraction and legacy XLS workbook reading.
+pypdfium2==5.15.2
+xlrd==2.0.2
