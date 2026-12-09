@@ -16,11 +16,12 @@ not the multi-gigabyte app bundles. A fresh clone does not include installers.
 
 ## GitHub Downloads
 
-Build upload is pending GitHub CLI authentication. The intended destination is
-the [GitHub Releases page](https://github.com/jamesdwolfe/offline-ai/releases).
-The DMG and ZIP exceed GitHub's per-file limits, so they will be uploaded as
-ordered `.part000`, `.part001`, ... files smaller than 2 GiB each. Download every
-part for your platform and the corresponding checksum file into one folder.
+The download destination is the
+[1.8.2 release](https://github.com/jamesdwolfe/offline-ai/releases/tag/v1.8.2).
+The DMG and ZIP exceed GitHub's per-file limits and are split into
+four ordered files, `.part000` through `.part003`, smaller than 2 GiB each.
+Download all four parts for your platform and its `*-SHA256SUMS.txt` file into
+one folder. `parts-SHA256SUMS.txt` also provides checksums for individual parts.
 Do not try to open an individual part.
 
 On macOS, join the parts and verify the original archive:
@@ -66,6 +67,8 @@ Windows was cross-built on Mac; native Windows execution is not yet verified.
 The root of `dist/` contains `macos-build-manifest.json`,
 `macos-SHA256SUMS.txt`, `macos-package-verification.json` and corresponding
 `windows-*` records. The bundled apps retain their own manifests.
+The Mac report records the original verification location before the app was
+moved into the root of `dist/`; this does not change the signed app or archive.
 New builds default to this directory and refuse to overwrite existing artifacts;
 move the current platform's app, archive and metadata first, or specify a
 different `--output-dir`. See `../README.md` for Web, Mac, and Windows setup,

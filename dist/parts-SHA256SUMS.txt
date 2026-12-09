@@ -1,0 +1,8 @@
+5fe432eba23a9fc9b996cbf6328c2308ad9a628c71b808e33c2c12d3d992f131  Offline-AI-1.8.2-arm64-macOS-26.0.dmg.part000
+118d5826ba730837ea729be1ae90e069bbf6f0cdc01ea1446d64093b8b6ac220  Offline-AI-1.8.2-arm64-macOS-26.0.dmg.part001
+205b30de56f482a88274df60a8038186a6129897c3296e981a9ec540b1ab659f  Offline-AI-1.8.2-arm64-macOS-26.0.dmg.part002
+ab561471df03dfa135ba89af0b4f8778d2a8579e2bd9508f1dd2695841c54d89  Offline-AI-1.8.2-arm64-macOS-26.0.dmg.part003
+fe12c9d15e735c5f17f2f8e36463d2fe2597e54e5d1b2f26989033e75fd5a6ad  Offline-AI-1.8.2-windows-x64.zip.part000
+ca3ad567fa39f2b0f113e676cc1e04d808dc3243ef6748966ac843429af459d3  Offline-AI-1.8.2-windows-x64.zip.part001
+d122a18bafe5cae9bdbc82f7314614e2be1ff0ad0a65c54d935273b6913ce21b  Offline-AI-1.8.2-windows-x64.zip.part002
+2cc104c7e1ca07e90014f32496b1b0272498bd4edda0ad9ed2d755b675af17ef  Offline-AI-1.8.2-windows-x64.zip.part003

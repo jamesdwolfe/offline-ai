@@ -123,6 +123,11 @@ and has static rather than native runtime verification on this host.
 
 All builds are under `dist/`. Current releases are version **1.8.2**:
 
+Download binaries from [GitHub Releases](https://github.com/jamesdwolfe/offline-ai/releases/tag/v1.8.2).
+Each platform archive has four parts; follow the [reassembly instructions](dist/README.md#github-downloads)
+and verify the checksum before installing. A source clone includes distribution
+records but not the multi-gigabyte binaries.
+
 These packages include the 23-tool catalogue, Python execution, context compaction,
 project memory, output checks and file undo. Commands and thinking default to on;
 existing saved preferences are preserved.
